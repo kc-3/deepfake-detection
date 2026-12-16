@@ -26,7 +26,7 @@ Test set, 307 images (163 real, 144 fake):
 | Model | Accuracy | Fake precision | Fake recall | Fake F1 |
 |---|---|---|---|---|
 | Always guess "real" | 0.53 | n/a | 0.00 | 0.00 |
-| EfficientNetV2-B0 on ELA | **0.64** | 0.64 | **0.56** | **0.59** |
+| EfficientNetV2-B0 on ELA (best checkpoint) | **0.64** | 0.64 | **0.56** | **0.59** |
 | Majority-vote ensemble | 0.63 | 0.72 | 0.34 | 0.46 |
 
 Confusion matrix for EfficientNetV2-B0 (rows are actual, columns predicted):
@@ -39,7 +39,7 @@ Confusion matrix for EfficientNetV2-B0 (rows are actual, columns predicted):
 ## What I learned
 
 - **ELA carries real signal, but not much.** The model clearly beats the baseline, yet hand-edited fakes that were saved once at high quality leave weak compression traces.
-- **The ensemble hurt recall.** On at least 31 true fakes that EfficientNet caught, ViT and KNN both said "real" and outvoted it. Fake recall fell from 0.56 to 0.34. Voting only helps when the members make *different* mistakes.
+- **The ensemble hurt recall.** Fake recall fell from 0.56 for EfficientNet alone to 0.34 for the vote. With a 2-of-3 vote, an image is flagged only when two models agree, so the weaker ViT and KNN pulled recall down. Voting helps when members are similarly strong and make *different* mistakes, which wasn't the case here.
 - **Metrics have to match the use.** For a fake detector, missing a fake usually costs more than a false alarm, so recall on the fake class matters more than accuracy.
 
 ## What I'd try next
